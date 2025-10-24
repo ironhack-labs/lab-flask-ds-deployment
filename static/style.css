@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #0b0e24;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+form {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+input, select {
+  margin: 5px;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+input[type="submit"] {
+  background: #34d399;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Spaceship Titanic Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>🚀 Spaceship Titanic Survival Prediction</h1>
+  <form action="/predict" method="post">
+    <h3>Numerical Features</h3>
+    {% for feature in ['Age','RoomService','FoodCourt','ShoppingMall','Spa','VRDeck'] %}
+      <label>{{ feature }}:</label>
+      <input type="number" step="any" name="{{ feature }}" required><br>
+    {% endfor %}
+
+    <h3>Categorical Features</h3>
+    <label>HomePlanet:</label>
+    <select name="HomePlanet">
+      <option>Earth</option><option>Mars</option><option>Europa</option>
+    </select><br>
+
+    <label>CryoSleep:</label>
+    <select name="CryoSleep"><option>True</option><option>False</option></select><br>
+
+    <label>Cabin:</label>
+    <input type="text" name="Cabin" placeholder="e.g., B/0/P"><br>
+
+    <label>Destination:</label>
+    <select name="Destination">
+      <option>TRAPPIST-1e</option><option>PSO J318.5-22</option><option>55 Cancri e</option>
+    </select><br>
+
+    <label>VIP:</label>
+    <select name="VIP"><option>True</option><option>False</option></select><br><br>
+
+    <input type="submit" value="Predict">
+  </form>
+</body>
+</html>

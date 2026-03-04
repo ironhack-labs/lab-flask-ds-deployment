@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iris Flower Classifier</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 20px;
+        width: 400px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        color: white;
+        text-align: center;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+        font-size: 26px;
+      }
+
+      p.subtitle {
+        font-size: 14px;
+        margin-bottom: 25px;
+        opacity: 0.8;
+      }
+
+      label {
+        display: block;
+        text-align: left;
+        font-size: 13px;
+        margin-bottom: 5px;
+        margin-top: 10px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+      }
+
+      input[type="submit"] {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        border-radius: 25px;
+        border: none;
+        background: #ff7eb3;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background: #ff4f93;
+        transform: scale(1.05);
+      }
+
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .result h3 {
+        margin: 5px 0;
+      }
+
+      .error {
+        margin-top: 15px;
+        color: #ffcccc;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🌸 Iris Flower Classifier</h1>
+      <p class="subtitle">Enter flower measurements to predict the species</p>
+
+      <form method="post" action="/predict">
+        {% for feature in feature_names %}
+        <label>{{ feature }}</label>
+        <input
+          type="text"
+          name="{{ feature.replace(' ', '_').replace('(', '').replace(')', '') }}"
+          placeholder="Enter {{ feature }}"
+          required
+        />
+        {% endfor %}
+
+        <input type="submit" value="Predict Species" />
+      </form>
+
+      {% if prediction_result %}
+      <div class="result">
+        <h3>🌼 Prediction: {{ prediction_result.prediction }}</h3>
+        <h3>📊 Confidence: {{ prediction_result.confidence }}</h3>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <p class="error">{{ error }}</p>
+      {% endif %}
+    </div>
+  </body>
+</html>

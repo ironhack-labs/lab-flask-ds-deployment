@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Result - Fashion-MNIST Predictor{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Prediction result</h1>
+
+  <div class="card mb-3" style="max-width: 540px;">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <img src="{{ url_for('static', filename='uploads/' ~ filename) }}" class="img-fluid rounded-start" alt="uploaded">
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">{{ top3[0].label }}</h5>
+          <p class="card-text">Confidence: <strong>{{ '%.2f'|format(top3[0].confidence) }}%</strong></p>
+          <hr>
+          <p class="mb-1"><strong>Top 3 predictions</strong></p>
+          <ul>
+            {% for item in top3 %}
+              <li>{{ item.label }} — {{ '%.2f'|format(item.confidence) }}%</li>
+            {% endfor %}
+          </ul>
+          <a class="btn btn-secondary" href="{{ url_for('index') }}">Try another</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

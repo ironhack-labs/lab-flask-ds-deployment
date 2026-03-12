@@ -1,0 +1,88 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+env/
+ENV/
+
+# =========================
+# Environment variables / secrets
+# =========================
+.env
+.env.*
+
+# =========================
+# Machine learning artifacts
+# =========================
+*.pkl
+*.joblib
+*.model
+*.h5
+
+# =========================
+# Data files
+# =========================
+data/
+*.csv
+*.xlsx
+*.parquet
+*.feather
+
+# =========================
+# Generated visualizations
+# =========================
+static/*.png
+static/*.jpg
+static/*.jpeg
+
+# =========================
+# Cache
+# =========================
+.cache/
+.ipynb_checkpoints/
+pytest_cache/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Jupyter
+# =========================
+*.ipynb_checkpoints
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / editor settings
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Build artifacts
+# =========================
+dist/
+build/
+*.egg-info/
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.temp

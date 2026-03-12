@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Indie Music Detector</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    background-color: #111;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    width: 600px;
+    margin: auto;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+button {
+    padding: 10px 20px;
+    background: #d7263d;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a51b2b;
+}
+
+.result-box {
+    margin-top: 25px;
+}
+
+.prob-bar-bg {
+    width: 100%;
+    background: #444;
+    border-radius: 10px;
+}
+
+.prob-bar {
+    background: #d7263d;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+img {
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Indie Music Detector</h1>
+
+<p>Analyze a Spotify song or enter audio features manually.</p>
+
+
+<!-- SPOTIFY INPUT -->
+<h2>Analyze a Spotify Track</h2>
+
+<form action="/spotify_predict" method="post">
+
+<input
+type="text"
+name="spotify_url"
+placeholder="Paste Spotify track URL here"
+required>
+
+<br>
+
+<button type="submit">Analyze Track</button>
+
+</form>
+
+<hr>
+
+
+<!-- MANUAL FEATURE INPUT -->
+<h3>Or Enter Audio Features Manually</h3>
+
+<form action="/predict" method="post">
+
+<label>Tempo</label>
+<input type="number" step="0.1" name="tempo" required>
+
+<label>Energy</label>
+<input type="number" step="0.01" name="energy" required>
+
+<label>Danceability</label>
+<input type="number" step="0.01" name="danceability" required>
+
+<label>Loudness</label>
+<input type="number" step="0.01" name="loudness" required>
+
+<label>Valence</label>
+<input type="number" step="0.01" name="valence" required>
+
+<label>Acousticness</label>
+<input type="number" step="0.01" name="acousticness" required>
+
+<label>Instrumentalness</label>
+<input type="number" step="0.01" name="instrumentalness" required>
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</form>
+
+
+{% if error %}
+
+<div class="result-box">
+<p style="color:red">{{ error }}</p>
+</div>
+
+{% endif %}
+
+
+{% if show_result %}
+
+<div class="result-box">
+
+<h2>Indie Probability</h2>
+
+<div class="prob-bar-bg">
+<div class="prob-bar" style="width: {{ prediction }}%">
+{{ prediction }} %
+</div>
+</div>
+
+<br>
+
+<img src="/static/user_map.png" width="600">
+
+<h2>Audio Profile Comparison</h2>
+
+<img src="/static/radar_chart.png" width="450">
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

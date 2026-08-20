@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iris Species Explorer</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdf2f8, #eef2ff);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #1f2937;
+        }
+
+        .hero {
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .hero-flower {
+            font-size: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .hero p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .prediction-card {
+            max-width: 850px;
+            margin: 20px auto 60px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #7c3aed;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .predict-btn:hover {
+            background: #6d28d9;
+        }
+
+        .info-box {
+            background: #f5f3ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            color: #6b7280;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <span class="navbar-brand fw-bold">
+            🌸 Iris Species Explorer
+        </span>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-flower">🌷</div>
+
+    <h1>Iris Species Explorer</h1>
+
+    <p>
+        Use machine learning to identify an Iris flower
+        from its measurements.
+    </p>
+
+</section>
+
+
+<div class="container">
+
+    <div class="prediction-card">
+
+        <h2 class="text-center mb-4">
+            Enter Flower Measurements
+        </h2>
+
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Sepal Length (cm)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0.1"
+                        name="sepal_length"
+                        class="form-control"
+                        placeholder="Example: 5.1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Sepal Width (cm)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0.1"
+                        name="sepal_width"
+                        class="form-control"
+                        placeholder="Example: 3.5"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Petal Length (cm)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0.1"
+                        name="petal_length"
+                        class="form-control"
+                        placeholder="Example: 1.4"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Petal Width (cm)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0.1"
+                        name="petal_width"
+                        class="form-control"
+                        placeholder="Example: 0.2"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="predict-btn">
+                🔍 Predict Iris Species
+            </button>
+
+        </form>
+
+
+        <div class="info-box">
+
+            <h5>🌱 How it works</h5>
+
+            <p class="mb-0">
+                Your measurements are processed by a
+                Random Forest machine-learning model trained
+                on the famous Iris dataset.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    Flask Machine Learning Deployment |
+    Data Analytics Bootcamp
+</footer>
+
+</body>
+</html>

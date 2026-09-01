@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Quality Predictor</title>
+</head>
+
+<body>
+
+    <h1>🍷 Wine Quality Predictor</h1>
+
+    <p>
+        Enter the physicochemical properties of the wine to predict its quality.
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <label>Fixed Acidity:</label>
+        <input type="number" step="any" name="fixed acidity" required>
+        <br><br>
+
+        <label>Volatile Acidity:</label>
+        <input type="number" step="any" name="volatile acidity" required>
+        <br><br>
+
+        <label>Citric Acid:</label>
+        <input type="number" step="any" name="citric acid" required>
+        <br><br>
+
+        <label>Residual Sugar:</label>
+        <input type="number" step="any" name="residual sugar" required>
+        <br><br>
+
+        <label>Chlorides:</label>
+        <input type="number" step="any" name="chlorides" required>
+        <br><br>
+
+        <label>Free Sulfur Dioxide:</label>
+        <input type="number" step="any" name="free sulfur dioxide" required>
+        <br><br>
+
+        <label>Total Sulfur Dioxide:</label>
+        <input type="number" step="any" name="total sulfur dioxide" required>
+        <br><br>
+
+        <label>Density:</label>
+        <input type="number" step="any" name="density" required>
+        <br><br>
+
+        <label>pH:</label>
+        <input type="number" step="any" name="pH" required>
+        <br><br>
+
+        <label>Sulphates:</label>
+        <input type="number" step="any" name="sulphates" required>
+        <br><br>
+
+        <label>Alcohol:</label>
+        <input type="number" step="any" name="alcohol" required>
+        <br><br>
+
+        <button type="submit">Predict Quality</button>
+
+    </form>
+
+
+    {% if prediction is defined %}
+
+        <h2>
+            Predicted Wine Quality: {{ prediction }}/10
+        </h2>
+
+    {% endif %}
+
+
+    {% if error %}
+
+        <p>
+            {{ error }}
+        </p>
+
+    {% endif %}
+
+</body>
+</html>
